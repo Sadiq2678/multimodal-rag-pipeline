@@ -1,0 +1,73 @@
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.so
+
+# Virtual environment
+venv/
+env/
+ENV/
+.venv/
+env.bak/
+venv.bak/
+
+# Distribution / packaging
+*.egg-info/
+*.egg
+*.whl
+dist/
+build/
+
+# Logs
+*.log
+*.pot
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Project-specific generated files
+uploads/
+vector_stores/
+dbv1/
+dbv2/
+docs/
+documents_registry.json
+chunks_export.json
+rag_results.json
+chunks_*/
+synthetic_questions.txt
+
+# Environment configuration
+.env
+.env.local
+.env.*.local
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+.chroma
+chroma.sqlite3
+
+# Test and jupyter
+.pytest_cache/
+.coverage
+htmlcov/
+.jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# OS temporary files
+.DS_Store
+.AppleDouble
+.LSOverride
+*.bak
+*.tmp

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Modal RAG Chat</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📄 Document Q&A Chat</h1>
+            <p class="subtitle">Upload a PDF and ask questions about it</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel: Upload & Documents -->
+            <aside class="sidebar">
+                <div class="section">
+                    <h2>Upload Document</h2>
+                    <div class="upload-zone" id="uploadZone">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Drag & drop PDF here</p>
+                        <p class="small">or click to select</p>
+                    </div>
+                    <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+                    <div id="uploadStatus" class="status-message" style="display: none;"></div>
+                    <div id="uploadProgress" class="progress-bar" style="display: none;">
+                        <div id="uploadProgressBar" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Documents List -->
+                <div class="section">
+                    <h2>Your Documents</h2>
+                    <div id="documentsList" class="documents-list">
+                        <p class="empty-state">No documents yet</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Panel: Chat -->
+            <main class="chat-area">
+                <div id="noDocumentState" class="no-document-state">
+                    <div class="empty-icon">📁</div>
+                    <h3>No Document Selected</h3>
+                    <p>Upload a PDF document on the left to start asking questions</p>
+                </div>
+
+                <div id="chatContainer" class="chat-container" style="display: none;">
+                    <!-- Document Header -->
+                    <div class="document-header">
+                        <div class="doc-info">
+                            <h3 id="selectedDocName">Document</h3>
+                            <span id="selectedDocChunks" class="doc-chunks">0 chunks</span>
+                        </div>
+                        <button id="clearDocBtn" class="btn-icon" title="Clear selection">✕</button>
+                    </div>
+
+                    <!-- Messages Area -->
+                    <div id="messagesArea" class="messages-area">
+                        <!-- Messages will be added here -->
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="chat-input-area">
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="queryInput" 
+                                class="chat-input" 
+                                placeholder="Ask a question about the document..."
+                                disabled
+                            >
+                            <button id="sendBtn" class="btn-send" disabled>
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M16.6915026,12.4744748 L3.50612381,13.2599618 C3.19218622,13.2599618 3.03521743,13.4170592 3.03521743,13.5741566 L1.15159189,20.0151496 C0.8376543,20.8006365 0.99,21.89 1.77946707,22.52 C2.41,22.99 3.50612381,23.1 4.13399899,22.8429026 L21.714504,14.0454487 C22.6563168,13.5741566 23.1272231,12.6315722 22.6563168,11.6889879 L4.13399899,1.16346273 C3.34915502,0.9 2.40734225,1.00636533 1.77946707,1.4776575 C0.994623095,2.10604706 0.837654326,3.0486314 1.15159189,3.99701575 L3.03521743,10.4380088 C3.03521743,10.5950939 3.19218622,10.7521913 3.50612381,10.7521913 L16.6915026,11.5376782 C16.6915026,11.5376782 17.1624089,11.5376782 17.1624089,12.0089704 C17.1624089,12.4744748 16.6915026,12.4744748 16.6915026,12.4744748 Z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="sourcesCheckbox">
+                            <span>Show sources</span>
+                        </label>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p id="loadingText">Processing...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

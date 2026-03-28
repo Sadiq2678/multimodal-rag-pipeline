@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+python-multipart
+langchain-chroma
+langchain-groq
+langchain-huggingface
+unstructured[all-docs]
